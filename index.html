@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amigo Invisible — Privado y Sin Registro</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #181b21;
+      --surface-hover: #22262e;
+      --border: #2a2f3a;
+      --text: #e6e8ec;
+      --text-muted: #949ba8;
+      --accent: #eab308;
+      --accent-hover: #ca8a04;
+      --accent-text: #0f1115;
+      --danger: #ef4444;
+      --success: #22c55e;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 640px;
+    }
+
+    header {
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .help-text {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    input[type="text"], input[type="password"], input[type="tel"] {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    input[type="text"]:focus, input[type="password"]:focus, input[type="tel"]:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .pin-input {
+      max-width: 110px;
+      text-align: center;
+      letter-spacing: 0.2em;
+      font-weight: 600;
+    }
+
+    button {
+      background: var(--surface-hover);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+
+    button:hover {
+      background: #2b303b;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      background: var(--accent-hover);
+    }
+
+    button.danger-text {
+      color: var(--danger);
+      border-color: transparent;
+      background: transparent;
+      padding: 4px 8px;
+    }
+
+    button.danger-text:hover {
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    .participant-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .participant-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .participant-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .participant-name-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .participant-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .pin-badge-input {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .pin-badge-input input {
+      width: 78px;
+      padding: 5px 8px;
+      font-size: 0.85rem;
+      text-align: center;
+      letter-spacing: 0.15em;
+    }
+
+    .participant-fields {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .exclusions-box {
+      margin-top: 6px;
+    }
+
+    .exclusions-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .chip.excluded {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      text-decoration: line-through;
+    }
+
+    .error-msg {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .link-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-preview {
+      font-family: monospace;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      word-break: break-all;
+      background: var(--surface);
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      max-height: 72px;
+      overflow-y: auto;
+    }
+
+    .copy-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Vista Pública del Sorteo (Enlace único) */
+    .names-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .name-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 14px 12px;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .name-btn:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .audit-trigger-row {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pin-prompt-box {
+      max-width: 340px;
+      margin: 16px auto;
+      text-align: center;
+    }
+
+    .pin-prompt-input {
+      font-size: 1.5rem !important;
+      text-align: center;
+      letter-spacing: 0.35em;
+      margin: 14px 0;
+      padding: 12px !important;
+    }
+
+    .reveal-box {
+      text-align: center;
+      padding: 16px 8px;
+    }
+
+    .reveal-target {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 16px 0;
+      padding: 16px;
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+    }
+
+    .ideas-box {
+      margin-top: 16px;
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 8px;
+    }
+
+    .ideas-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .ideas-content {
+      font-size: 0.95rem;
+      white-space: pre-wrap;
+    }
+
+    /* Tabla de auditoría */
+    .audit-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    .audit-table th, .audit-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .audit-table th {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-ok {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--success);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--text-muted);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Amigo Invisible</h1>
+      <p class="subtitle">Enlace único cifrado con PIN personal. Sin servidores ni registro.</p>
+    </header>
+
+    <!-- VISTA 1: ORGANIZADOR -->
+    <main id="organizer-view">
+      <div class="card">
+        <div class="card-title">
+          <span>1. Participantes y PIN personal</span>
+          <span id="count-badge" style="font-size: 0.8rem; color: var(--text-muted);">0 personas</span>
+        </div>
+        <p class="help-text">Cargá cada familiar junto con la clave de 3 dígitos que eligió. Opcionalmente anotá ideas de regalo y exclusiones.</p>
+        
+        <div class="input-row">
+          <input type="text" id="new-name" placeholder="Nombre (ej: Gonzalo)" autocomplete="off">
+          <input type="tel" id="new-pin" class="pin-input" maxlength="3" placeholder="PIN (3)" autocomplete="off">
+          <button type="button" id="add-btn">Agregar</button>
+        </div>
+
+        <div id="participants-container" class="participant-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. Clave de Revisión (Auditor externo)</div>
+        <p class="help-text">Elegí un PIN (3 a 6 dígitos) para el revisor externo. Al ingresarlo en el mismo enlace del grupo, podrá ver todas las asignaciones juntas.</p>
+        <div class="input-row" style="margin-bottom: 0;">
+          <input type="tel" id="audit-pin-input" class="pin-input" maxlength="6" placeholder="PIN Auditor" style="max-width: 150px;" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">3. Generar Sorteo</div>
+        <p class="help-text">Cada resultado se cifra individualmente con AES-256 usando el PIN de cada persona. Vos no vas a ver quién le tocó a quién.</p>
+        <div id="error-box" class="error-msg"></div>
+        <button type="button" id="draw-btn" class="primary" style="width: 100%;">Sortear y generar enlace único</button>
+      </div>
+
+      <div id="results-card" class="card hidden">
+        <div class="card-title">4. Enlace único para el grupo</div>
+        <p class="help-text">Compartí este único enlace en el grupo de WhatsApp. Cada uno tocará su nombre e ingresará su PIN de 3 dígitos.</p>
+        
+        <div class="link-box">
+          <div class="link-preview" id="single-link-preview"></div>
+          <div class="copy-actions">
+            <button type="button" id="copy-link-btn" class="primary">Copiar enlace</button>
+            <button type="button" id="copy-msg-btn">Copiar mensaje para WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- VISTA 2: ENLACE ÚNICO (SELECCIÓN DE NOMBRE + PIN + AUDITORÍA) -->
+    <main id="shared-view" class="hidden">
+      <!-- Paso A: Lista de participantes -->
+      <div id="step-select-name" class="card">
+        <div class="card-title">
+          <span>¿Quién sos?</span>
+          <span id="shared-count" style="font-size: 0.8rem; color: var(--text-muted);"></span>
+        </div>
+        <p class="help-text">Tocá tu nombre e ingresá tu clave de 3 dígitos para descubrir a quién le regalás.</p>
+        
+        <div id="names-grid" class="names-grid"></div>
+
+        <div id="audit-entry-section" class="audit-trigger-row hidden">
+          <span style="font-size: 0.82rem; color: var(--text-muted);">¿Sos el revisor externo del sorteo?</span>
+          <button type="button" id="open-audit-pin-btn" style="font-size: 0.82rem; padding: 7px 12px;">Modo revisión (Auditor)</button>
+        </div>
+      </div>
+
+      <!-- Paso B: Ingreso de PIN (Participante o Auditor) -->
+      <div id="step-enter-pin" class="card hidden">
+        <div class="pin-prompt-box">
+          <p class="help-text" id="pin-prompt-label" style="font-size: 0.95rem; color: var(--text); margin-bottom: 4px;"></p>
+          <p class="help-text" id="pin-prompt-sub"></p>
+          
+          <input type="password" inputmode="numeric" id="verify-pin-input" class="pin-prompt-input" maxlength="6" placeholder="•••" autocomplete="off">
+          <div id="pin-error-box" class="error-msg"></div>
+
+          <div style="display: flex; gap: 8px; justify-content: center; margin-top: 8px;">
+            <button type="button" id="cancel-pin-btn">Volver</button>
+            <button type="button" id="confirm-pin-btn" class="primary">Desbloquear</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paso C: Resultado individual descifrado -->
+      <div id="step-reveal-individual" class="card hidden">
+        <div class="reveal-box">
+          <p style="font-size: 0.95rem; color: var(--text-muted);">Hola <strong id="rec-giver" style="color: var(--text);"></strong>, tu amigo invisible es:</p>
+          <div class="reveal-target" id="rec-receiver"></div>
+
+          <div id="rec-ideas-wrapper" class="ideas-box hidden">
+            <div class="ideas-label">Ideas de regalo sugeridas</div>
+            <div class="ideas-content" id="rec-ideas"></div>
+          </div>
+
+          <div id="rec-no-ideas" class="help-text" style="margin-top: 12px;">
+            Esta persona no dejó ideas de regalo anotadas.
+          </div>
+
+          <button type="button" id="back-from-reveal-btn" style="margin-top: 20px;">Cerrar y volver a la lista</button>
+        </div>
+      </div>
+
+      <!-- Paso D: Resultado de auditoría descifrado -->
+      <div id="step-reveal-audit" class="card hidden">
+        <div class="card-title">
+          <span>Revisión completa del sorteo</span>
+          <button type="button" id="back-from-audit-btn" style="padding: 5px 10px; font-size: 0.8rem;">Cerrar</button>
+        </div>
+        <div id="audit-status"></div>
+        <table class="audit-table">
+          <thead>
+            <tr>
+              <th>Quien regala</th>
+              <th>Le regala a</th>
+              <th>Exclusiones</th>
+            </tr>
+          </thead>
+          <tbody id="audit-tbody"></tbody>
+        </table>
+      </div>
+
+      <footer>
+        <a id="new-draw-link">Crear un nuevo sorteo</a>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Estado del organizador
+    let participants = [];
+    // Datos cargados desde el hash en vista compartida
+    let sharedPayload = null;
+    let selectedEntry = null; // { mode: 'user', item } o { mode: 'audit' }
+
+    // Elementos DOM - Organizador
+    const organizerView = document.getElementById('organizer-view');
+    const sharedView = document.getElementById('shared-view');
+    const newNameInput = document.getElementById('new-name');
+    const newPinInput = document.getElementById('new-pin');
+    const addBtn = document.getElementById('add-btn');
+    const participantsContainer = document.getElementById('participants-container');
+    const countBadge = document.getElementById('count-badge');
+    const auditPinInput = document.getElementById('audit-pin-input');
+    const drawBtn = document.getElementById('draw-btn');
+    const errorBox = document.getElementById('error-box');
+    const resultsCard = document.getElementById('results-card');
+
+    // Elementos DOM - Vista Compartida
+    const stepSelectName = document.getElementById('step-select-name');
+    const stepEnterPin = document.getElementById('step-enter-pin');
+    const stepRevealIndividual = document.getElementById('step-reveal-individual');
+    const stepRevealAudit = document.getElementById('step-reveal-audit');
+    const verifyPinInput = document.getElementById('verify-pin-input');
+    const pinErrorBox = document.getElementById('pin-error-box');
+
+    // Utilidades Base64URL
+    function bytesToBase64Url(bytes) {
+      let bin = '';
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function base64UrlToBytes(str) {
+      let base64 = str.replace(/-/g, '+').replace(/_/g, '/');
+      while (base64.length % 4) base64 += '=';
+      const bin = atob(base64);
+      return Uint8Array.from(bin, c => c.codePointAt(0));
+    }
+
+    function encodeJsonUrl(obj) {
+      const bytes = new TextEncoder().encode(JSON.stringify(obj));
+      return bytesToBase64Url(bytes);
+    }
+
+    function decodeJsonUrl(str) {
+      const bytes = base64UrlToBytes(str);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    // Criptografía AES-GCM con PBKDF2 usando Web Crypto API
+    async function deriveKey(pin, saltBytes) {
+      const enc = new TextEncoder();
+      const keyMaterial = await crypto.subtle.importKey(
+        'raw',
+        enc.encode(pin),
+        'PBKDF2',
+        false,
+        ['deriveKey']
+      );
+      return crypto.subtle.deriveKey(
+        {
+          name: 'PBKDF2',
+          salt: saltBytes,
+          iterations: 50000,
+          hash: 'SHA-256'
+        },
+        keyMaterial,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    }
+
+    async function encryptWithPin(dataObj, pin) {
+      const salt = crypto.getRandomValues(new Uint8Array(12));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveKey(pin, salt);
+      const plaintext = new TextEncoder().encode(JSON.stringify(dataObj));
+
+      const ciphertext = await crypto.subtle.encrypt(
+        { name: 'AES-GCM', iv: iv },
+        key,
+        plaintext
+      );
+
+      // Empaquetar salt (12) + iv (12) + ciphertext
+      const combined = new Uint8Array(salt.length + iv.length + ciphertext.byteLength);
+      combined.set(salt, 0);
+      combined.set(iv, salt.length);
+      combined.set(new Uint8Array(ciphertext), salt.length + iv.length);
+
+      return bytesToBase64Url(combined);
+    }
+
+    async function decryptWithPin(tokenStr, pin) {
+      const combined = base64UrlToBytes(tokenStr);
+      const salt = combined.slice(0, 12);
+      const iv = combined.slice(12, 24);
+      const ciphertext = combined.slice(24);
+
+      const key = await deriveKey(pin, salt);
+      const decryptedBuffer = await crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: iv },
+        key,
+        ciphertext
+      );
+
+      const jsonStr = new TextDecoder().decode(decryptedBuffer);
+      return JSON.parse(jsonStr);
+    }
+
+    // Inicialización
+    function init() {
+      const hash = window.location.hash.slice(1);
+      if (hash) {
+        try {
+          const data = decodeJsonUrl(hash);
+          if (data && Array.isArray(data.u)) {
+            sharedPayload = data;
+            showSharedView();
+            return;
+          }
+        } catch (e) {
+          console.error('Enlace inválido');
+        }
+      }
+      showOrganizerView();
+    }
+
+    function showOrganizerView() {
+      sharedView.classList.add('hidden');
+      organizerView.classList.remove('hidden');
+      renderParticipants();
+    }
+
+    function showSharedView() {
+      organizerView.classList.add('hidden');
+      sharedView.classList.remove('hidden');
+      resetSharedSteps();
+
+      const grid = document.getElementById('names-grid');
+      grid.innerHTML = '';
+      document.getElementById('shared-count').textContent = `${sharedPayload.u.length} participantes`;
+
+      sharedPayload.u.forEach(entry => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'name-btn';
+        btn.textContent = entry.n;
+        btn.onclick = () => openPinPrompt({ mode: 'user', item: entry });
+        grid.appendChild(btn);
+      });
+
+      const auditSection = document.getElementById('audit-entry-section');
+      if (sharedPayload.a) {
+        auditSection.classList.remove('hidden');
+        document.getElementById('open-audit-pin-btn').onclick = () => openPinPrompt({ mode: 'audit' });
+      } else {
+        auditSection.classList.add('hidden');
+      }
+    }
+
+    function resetSharedSteps() {
+      stepSelectName.classList.remove('hidden');
+      stepEnterPin.classList.add('hidden');
+      stepRevealIndividual.classList.add('hidden');
+      stepRevealAudit.classList.add('hidden');
+      pinErrorBox.style.display = 'none';
+      verifyPinInput.value = '';
+    }
+
+    function openPinPrompt(selection) {
+      selectedEntry = selection;
+      stepSelectName.classList.add('hidden');
+      stepEnterPin.classList.remove('hidden');
+      pinErrorBox.style.display = 'none';
+      verifyPinInput.value = '';
+
+      if (selection.mode === 'user') {
+        document.getElementById('pin-prompt-label').innerHTML = `Hola <strong>${escapeHtml(selection.item.n)}</strong>`;
+        document.getElementById('pin-prompt-sub').textContent = 'Ingresá tu PIN de 3 dígitos para ver tu amigo invisible.';
+        verifyPinInput.maxLength = 3;
+        verifyPinInput.placeholder = '•••';
+      } else {
+        document.getElementById('pin-prompt-label').innerHTML = `<strong>Modo Revisión (Auditor)</strong>`;
+        document.getElementById('pin-prompt-sub').textContent = 'Ingresá la clave de revisión para ver todas las asignaciones.';
+        verifyPinInput.maxLength = 6;
+        verifyPinInput.placeholder = '••••';
+      }
+
+      setTimeout(() => verifyPinInput.focus(), 50);
+    }
+
+    async function handleVerifyPin() {
+      const pin = verifyPinInput.value.trim();
+      if (!pin) return;
+      pinErrorBox.style.display = 'none';
+
+      try {
+        if (selectedEntry.mode === 'user') {
+          const decrypted = await decryptWithPin(selectedEntry.item.c, pin);
+          stepEnterPin.classList.add('hidden');
+          stepRevealIndividual.classList.remove('hidden');
+
+          document.getElementById('rec-giver').textContent = selectedEntry.item.n;
+          document.getElementById('rec-receiver').textContent = decrypted.r;
+
+          const ideasWrapper = document.getElementById('rec-ideas-wrapper');
+          const noIdeas = document.getElementById('rec-no-ideas');
+          const ideasContent = document.getElementById('rec-ideas');
+
+          if (decrypted.i && decrypted.i.trim() !== '') {
+            ideasContent.textContent = decrypted.i;
+            ideasWrapper.classList.remove('hidden');
+            noIdeas.classList.add('hidden');
+          } else {
+            ideasWrapper.classList.add('hidden');
+            noIdeas.classList.remove('hidden');
+          }
+        } else if (selectedEntry.mode === 'audit') {
+          const decryptedAudit = await decryptWithPin(sharedPayload.a, pin);
+          stepEnterPin.classList.add('hidden');
+          stepRevealAudit.classList.remove('hidden');
+
+          const pairs = decryptedAudit.pairs;
+          const givers = new Set(pairs.map(p => p.g));
+          const receivers = new Set(pairs.map(p => p.r));
+          const selfGift = pairs.some(p => p.g === p.r);
+          const isValid = givers.size === pairs.length && receivers.size === pairs.length && !selfGift;
+
+          const statusEl = document.getElementById('audit-status');
+          if (isValid) {
+            statusEl.innerHTML = `<span class="badge-ok">✓ Integridad verificada: todos regalan y reciben 1 vez</span>`;
+          } else {
+            statusEl.innerHTML = `<span style="color: var(--danger); font-weight: 600;">⚠ Error detectado en las asignaciones</span>`;
+          }
+
+          const tbody = document.getElementById('audit-tbody');
+          tbody.innerHTML = pairs.map(p => `
+            <tr>
+              <td><strong>${escapeHtml(p.g)}</strong></td>
+              <td style="color: var(--accent); font-weight: 600;">${escapeHtml(p.r)}</td>
+              <td style="color: var(--text-muted); font-size: 0.82rem;">${p.ex && p.ex.length ? escapeHtml(p.ex.join(', ')) : 'Ninguna'}</td>
+            </tr>
+          `).join('');
+        }
+      } catch (err) {
+        pinErrorBox.textContent = 'PIN incorrecto. Volvé a intentarlo.';
+        pinErrorBox.style.display = 'block';
+        verifyPinInput.value = '';
+        verifyPinInput.focus();
+      }
+    }
+
+    // Gestión de participantes en el organizador
+    function sanitizeDigits(str) {
+      return str.replace(/\D/g, '');
+    }
+
+    newPinInput.addEventListener('input', (e) => {
+      e.target.value = sanitizeDigits(e.target.value).slice(0, 3);
+    });
+
+    auditPinInput.addEventListener('input', (e) => {
+      e.target.value = sanitizeDigits(e.target.value).slice(0, 6);
+      resultsCard.classList.add('hidden');
+    });
+
+    verifyPinInput.addEventListener('input', (e) => {
+      e.target.value = sanitizeDigits(e.target.value);
+    });
+
+    function addParticipant() {
+      const name = newNameInput.value.trim();
+      const pin = sanitizeDigits(newPinInput.value.trim());
+
+      if (!name) {
+        showError('Ingresá el nombre del familiar.');
+        return;
+      }
+      if (pin.length !== 3) {
+        showError('El PIN del participante debe tener exactamente 3 dígitos numéricos.');
+        return;
+      }
+      if (participants.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+        showError('Ya existe un participante con ese nombre.');
+        return;
+      }
+
+      hideError();
+      participants.push({
+        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+        name: name,
+        pin: pin,
+        ideas: '',
+        exclusions: []
+      });
+
+      newNameInput.value = '';
+      newPinInput.value = '';
+      resultsCard.classList.add('hidden');
+      renderParticipants();
+      newNameInput.focus();
+    }
+
+    function removeParticipant(id) {
+      participants = participants.filter(p => p.id !== id);
+      participants.forEach(p => {
+        p.exclusions = p.exclusions.filter(exId => exId !== id);
+      });
+      resultsCard.classList.add('hidden');
+      renderParticipants();
+    }
+
+    function updateParticipantPin(id, val) {
+      const p = participants.find(item => item.id === id);
+      if (p) p.pin = sanitizeDigits(val).slice(0, 3);
+      resultsCard.classList.add('hidden');
+    }
+
+    function toggleExclusion(giverId, targetId) {
+      const giver = participants.find(p => p.id === giverId);
+      if (!giver) return;
+
+      if (giver.exclusions.includes(targetId)) {
+        giver.exclusions = giver.exclusions.filter(id => id !== targetId);
+      } else {
+        giver.exclusions.push(targetId);
+      }
+      resultsCard.classList.add('hidden');
+      renderParticipants();
+    }
+
+    function updateIdeas(id, value) {
+      const p = participants.find(item => item.id === id);
+      if (p) p.ideas = value;
+      resultsCard.classList.add('hidden');
+    }
+
+    function renderParticipants() {
+      countBadge.textContent = `${participants.length} ${participants.length === 1 ? 'persona' : 'personas'}`;
+      participantsContainer.innerHTML = '';
+
+      participants.forEach(p => {
+        const item = document.createElement('div');
+        item.className = 'participant-item';
+
+        const others = participants.filter(other => other.id !== p.id);
+        let chipsHtml = '';
+        if (others.length > 0) {
+          chipsHtml = `
+            <div class="exclusions-box">
+              <span class="exclusions-label">No puede regalarle a (clic para excluir):</span>
+              <div class="chips">
+                ${others.map(o => {
+                  const isEx = p.exclusions.includes(o.id);
+                  return `<span class="chip ${isEx ? 'excluded' : ''}" data-giver="${p.id}" data-target="${o.id}">${escapeHtml(o.name)}</span>`;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        item.innerHTML = `
+          <div class="participant-header">
+            <div class="participant-name-group">
+              <span class="participant-name">${escapeHtml(p.name)}</span>
+              <label class="pin-badge-input">
+                PIN:
+                <input type="tel" maxlength="3" value="${escapeHtml(p.pin)}" data-pin="${p.id}">
+              </label>
+            </div>
+            <button type="button" class="danger-text" data-remove="${p.id}">Eliminar</button>
+          </div>
+          <div class="participant-fields">
+            <input type="text" placeholder="Ideas de regalo para ${escapeHtml(p.name)} (opcional)" value="${escapeHtml(p.ideas)}" data-ideas="${p.id}">
+            ${chipsHtml}
+          </div>
+        `;
+
+        participantsContainer.appendChild(item);
+      });
+
+      participantsContainer.querySelectorAll('[data-remove]').forEach(btn => {
+        btn.onclick = () => removeParticipant(btn.getAttribute('data-remove'));
+      });
+
+      participantsContainer.querySelectorAll('[data-pin]').forEach(inp => {
+        inp.oninput = (e) => {
+          e.target.value = sanitizeDigits(e.target.value).slice(0, 3);
+          updateParticipantPin(inp.getAttribute('data-pin'), e.target.value);
+        };
+      });
+
+      participantsContainer.querySelectorAll('[data-ideas]').forEach(inp => {
+        inp.oninput = (e) => updateIdeas(inp.getAttribute('data-ideas'), e.target.value);
+      });
+
+      participantsContainer.querySelectorAll('.chip').forEach(chip => {
+        chip.onclick = () => toggleExclusion(
+          chip.getAttribute('data-giver'),
+          chip.getAttribute('data-target')
+        );
+      });
+    }
+
+    // Algoritmo de sorteo con backtracking
+    function solveSecretSanta(list) {
+      const n = list.length;
+      if (n < 2) return null;
+
+      const validTargets = list.map(giver => {
+        const targets = list
+          .filter(receiver => receiver.id !== giver.id && !giver.exclusions.includes(receiver.id))
+          .map(r => r.id);
+        for (let i = targets.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [targets[i], targets[j]] = [targets[j], targets[i]];
+        }
+        return { giver, targets };
+      });
+
+      validTargets.sort((a, b) => a.targets.length - b.targets.length);
+
+      const usedReceivers = new Set();
+      const assignment = new Map();
+
+      function backtrack(index) {
+        if (index === n) return true;
+
+        const { giver, targets } = validTargets[index];
+        for (const receiverId of targets) {
+          if (!usedReceivers.has(receiverId)) {
+            usedReceivers.add(receiverId);
+            assignment.set(giver.id, receiverId);
+
+            if (backtrack(index + 1)) return true;
+
+            usedReceivers.delete(receiverId);
+            assignment.delete(giver.id);
+          }
+        }
+        return false;
+      }
+
+      if (backtrack(0)) {
+        return assignment;
+      }
+      return null;
+    }
+
+    async function runDraw() {
+      hideError();
+
+      if (participants.length < 3) {
+        showError('Necesitás al menos 3 participantes para hacer un sorteo con sentido.');
+        return;
+      }
+
+      const invalidPinUser = participants.find(p => !p.pin || p.pin.length !== 3);
+      if (invalidPinUser) {
+        showError(`Falta un PIN válido de 3 dígitos para ${invalidPinUser.name}.`);
+        return;
+      }
+
+      const auditPin = sanitizeDigits(auditPinInput.value.trim());
+      if (auditPin.length < 3) {
+        showError('Ingresá una clave de revisión (mínimo 3 dígitos) para el auditor externo.');
+        return;
+      }
+
+      const assignment = solveSecretSanta(participants);
+      if (!assignment) {
+        showError('No existe una combinación posible con las exclusiones actuales. Probá quitar alguna restricción.');
+        return;
+      }
+
+      drawBtn.disabled = true;
+      drawBtn.textContent = 'Cifrando resultados...';
+
+      try {
+        const encryptedUsers = [];
+        const auditPairs = [];
+
+        for (const giver of participants) {
+          const receiverId = assignment.get(giver.id);
+          const receiver = participants.find(p => p.id === receiverId);
+
+          const secretData = {
+            r: receiver.name,
+            i: receiver.ideas || ''
+          };
+
+          const cipherToken = await encryptWithPin(secretData, giver.pin);
+          encryptedUsers.push({
+            n: giver.name,
+            c: cipherToken
+          });
+
+          const excludedNames = giver.exclusions
+            .map(exId => participants.find(p => p.id === exId)?.name)
+            .filter(Boolean);
+
+          auditPairs.push({
+            g: giver.name,
+            r: receiver.name,
+            ex: excludedNames
+          });
+        }
+
+        const encryptedAudit = await encryptWithPin({ pairs: auditPairs }, auditPin);
+
+        const fullPayload = {
+          v: 2,
+          u: encryptedUsers,
+          a: encryptedAudit
+        };
+
+        const baseUrl = window.location.href.split('#')[0];
+        const finalUrl = `${baseUrl}#${encodeJsonUrl(fullPayload)}`;
+
+        document.getElementById('single-link-preview').textContent = finalUrl;
+
+        const copyLinkBtn = document.getElementById('copy-link-btn');
+        copyLinkBtn.onclick = () => copyToClipboard(finalUrl, copyLinkBtn, '¡Enlace copiado!');
+
+        const copyMsgBtn = document.getElementById('copy-msg-btn');
+        const whatsappText = `¡Ya está listo el sorteo del Amigo Invisible! Entrá a este enlace, tocá tu nombre e ingresá tu clave de 3 dígitos para ver a quién te tocó regalarle:\n${finalUrl}`;
+        copyMsgBtn.onclick = () => copyToClipboard(whatsappText, copyMsgBtn, '¡Mensaje copiado!');
+
+        resultsCard.classList.remove('hidden');
+        resultsCard.scrollIntoView({ behavior: 'smooth' });
+      } finally {
+        drawBtn.disabled = false;
+        drawBtn.textContent = 'Sortear y generar enlace único';
+      }
+    }
+
+    function copyToClipboard(text, btnElement, feedbackText) {
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btnElement.textContent;
+        btnElement.textContent = feedbackText;
+        btnElement.style.borderColor = 'var(--success)';
+        btnElement.style.color = 'var(--success)';
+        if (btnElement.classList.contains('primary')) {
+          btnElement.style.background = 'var(--surface-hover)';
+        }
+        setTimeout(() => {
+          btnElement.textContent = original;
+          btnElement.style.borderColor = '';
+          btnElement.style.color = '';
+          btnElement.style.background = '';
+        }, 1800);
+      });
+    }
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.style.display = 'block';
+    }
+
+    function hideError() {
+      errorBox.style.display = 'none';
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // Event Listeners
+    addBtn.onclick = addParticipant;
+    newNameInput.onkeypress = (e) => { if (e.key === 'Enter') newPinInput.focus(); };
+    newPinInput.onkeypress = (e) => { if (e.key === 'Enter') addParticipant(); };
+    drawBtn.onclick = runDraw;
+
+    document.getElementById('cancel-pin-btn').onclick = resetSharedSteps;
+    document.getElementById('confirm-pin-btn').onclick = handleVerifyPin;
+    verifyPinInput.onkeypress = (e) => { if (e.key === 'Enter') handleVerifyPin(); };
+
+    document.getElementById('back-from-reveal-btn').onclick = resetSharedSteps;
+    document.getElementById('back-from-audit-btn').onclick = resetSharedSteps;
+
+    document.getElementById('new-draw-link').onclick = () => {
+      history.pushState("", document.title, window.location.pathname + window.location.search);
+      showOrganizerView();
+    };
+
+    window.addEventListener('hashchange', init);
+    init();
+  </script>
+</body>
+</html>
