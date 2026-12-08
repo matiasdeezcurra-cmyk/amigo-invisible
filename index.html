@@ -89,7 +89,7 @@
       margin-bottom: 12px;
     }
 
-    input[type="text"], input[type="password"], input[type="tel"] {
+    input[type="text"], input[type="password"], input[type="tel"], textarea {
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
@@ -100,7 +100,7 @@
       font-family: inherit;
     }
 
-    input[type="text"]:focus, input[type="password"]:focus, input[type="tel"]:focus {
+    input[type="text"]:focus, input[type="password"]:focus, input[type="tel"]:focus, textarea:focus {
       outline: none;
       border-color: var(--accent);
     }
@@ -140,6 +140,11 @@
       background: var(--accent-hover);
     }
 
+    button.secondary-sm {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+
     button.danger-text {
       color: var(--danger);
       border-color: transparent;
@@ -149,6 +154,47 @@
 
     button.danger-text:hover {
       background: rgba(239, 68, 68, 0.1);
+    }
+
+    /* Panel de importación masiva (Google Sheets / CSV) */
+    .import-drawer {
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .import-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      border-radius: 6px;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .import-panel textarea {
+      min-height: 90px;
+      font-family: monospace;
+      font-size: 0.84rem;
+      resize: vertical;
+      margin-bottom: 10px;
     }
 
     .participant-list {
@@ -250,6 +296,17 @@
       border-radius: 6px;
       font-size: 0.88rem;
       margin-bottom: 16px;
+      display: none;
+    }
+
+    .info-msg {
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
       display: none;
     }
 
@@ -432,9 +489,45 @@
       <div class="card">
         <div class="card-title">
           <span>1. Participantes y PIN personal</span>
-          <span id="count-badge" style="font-size: 0.8rem; color: var(--text-muted);">0 personas</span>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span id="count-badge" style="font-size: 0.8rem; color: var(--text-muted);">0 personas</span>
+            <button type="button" id="toggle-import-btn" class="secondary-sm">Importar desde Sheet</button>
+          </div>
         </div>
-        <p class="help-text">Cargá cada familiar junto con la clave de 3 dígitos que eligió. Opcionalmente anotá ideas de regalo y exclusiones.</p>
+        <p class="help-text">Cargá cada familiar con su clave de 3 dígitos (o importalos todos juntos desde Google Sheets). Luego podés marcar exclusiones.</p>
+
+        <!-- Cajón de Importación desde Google Sheets -->
+        <div id="import-drawer" class="import-drawer hidden">
+          <div class="import-tabs">
+            <button type="button" class="tab-btn active" data-tab="paste">Pegar celdas (Ctrl+C / Cmd+C)</button>
+            <button type="button" class="tab-btn" data-tab="url">Link de Google Sheet publicado</button>
+          </div>
+
+          <!-- Opción A: Pegar directamente desde Sheets -->
+          <div id="tab-paste" class="import-panel">
+            <p class="help-text" style="margin-bottom: 8px;">
+              En tu Google Sheet, seleccioná las columnas <strong>Nombre | PIN | Ideas (opcional)</strong>, copialas y pegalas acá abajo:
+            </p>
+            <textarea id="paste-area" placeholder="Gonzalo&#9;482&#9;Libros de historia&#10;Mamá&#9;915&#9;Plantas o macetas&#10;Papá&#9;103"></textarea>
+            <div style="display: flex; gap: 8px; justify-content: flex-end;">
+              <button type="button" id="close-import-btn" class="secondary-sm">Cancelar</button>
+              <button type="button" id="process-paste-btn" class="primary secondary-sm">Cargar participantes</button>
+            </div>
+          </div>
+
+          <!-- Opción B: Fetch desde Google Sheet publicado como CSV -->
+          <div id="tab-url" class="import-panel hidden">
+            <p class="help-text" style="margin-bottom: 8px;">
+              En Google Sheets andá a <em>Archivo &gt; Compartir &gt; Publicar en la web</em>, elegí formato <strong>CSV</strong> y pegá el enlace acá (columnas: Nombre, PIN, Ideas):
+            </p>
+            <div class="input-row" style="margin-bottom: 8px;">
+              <input type="text" id="sheet-url-input" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv">
+              <button type="button" id="fetch-sheet-btn" class="primary secondary-sm">Traer datos</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="import-info-box" class="info-msg"></div>
         
         <div class="input-row">
           <input type="text" id="new-name" placeholder="Nombre (ej: Gonzalo)" autocomplete="off">
@@ -555,9 +648,8 @@
   <script>
     // Estado del organizador
     let participants = [];
-    // Datos cargados desde el hash en vista compartida
     let sharedPayload = null;
-    let selectedEntry = null; // { mode: 'user', item } o { mode: 'audit' }
+    let selectedEntry = null;
 
     // Elementos DOM - Organizador
     const organizerView = document.getElementById('organizer-view');
@@ -570,7 +662,14 @@
     const auditPinInput = document.getElementById('audit-pin-input');
     const drawBtn = document.getElementById('draw-btn');
     const errorBox = document.getElementById('error-box');
+    const importInfoBox = document.getElementById('import-info-box');
     const resultsCard = document.getElementById('results-card');
+
+    // Elementos DOM - Importación
+    const importDrawer = document.getElementById('import-drawer');
+    const toggleImportBtn = document.getElementById('toggle-import-btn');
+    const pasteArea = document.getElementById('paste-area');
+    const sheetUrlInput = document.getElementById('sheet-url-input');
 
     // Elementos DOM - Vista Compartida
     const stepSelectName = document.getElementById('step-select-name');
@@ -604,7 +703,7 @@
       return JSON.parse(new TextDecoder().decode(bytes));
     }
 
-    // Criptografía AES-GCM con PBKDF2 usando Web Crypto API
+    // Criptografía AES-GCM con PBKDF2
     async function deriveKey(pin, saltBytes) {
       const enc = new TextEncoder();
       const keyMaterial = await crypto.subtle.importKey(
@@ -640,7 +739,6 @@
         plaintext
       );
 
-      // Empaquetar salt (12) + iv (12) + ciphertext
       const combined = new Uint8Array(salt.length + iv.length + ciphertext.byteLength);
       combined.set(salt, 0);
       combined.set(iv, salt.length);
@@ -809,7 +907,140 @@
       }
     }
 
-    // Gestión de participantes en el organizador
+    // Parseo de datos desde Google Sheets (TSV pegado o CSV descargado)
+    function parseTabularRows(rawText) {
+      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (lines.length === 0) return [];
+
+      // Detectar delimitador: tabulación (pegar desde Sheets) o coma/punto y coma (CSV)
+      const delimiter = lines[0].includes('\t') ? '\t' : (lines[0].includes(';') ? ';' : ',');
+
+      const parsed = [];
+      lines.forEach((line, idx) => {
+        // Split CSV respetando comillas básicas
+        let cols = [];
+        if (delimiter === '\t') {
+          cols = line.split('\t');
+        } else {
+          const regex = delimiter === ';' ? /;(?=(?:(?:[^"]*"){2})*[^"]*$)/ : /,(?=(?:(?:[^"]*"){2})*[^"]*$)/;
+          cols = line.split(regex).map(c => c.replace(/^"|"$/g, '').trim());
+        }
+
+        const name = (cols[0] || '').trim();
+        const rawPin = sanitizeDigits(cols[1] || '');
+        const ideas = (cols[2] || '').trim();
+
+        // Ignorar fila de encabezados si la primera fila dice "Nombre" o "Participante" y no tiene PIN numérico
+        if (idx === 0 && !rawPin && /^(nombre|participante|familiar|name)/i.test(name)) {
+          return;
+        }
+
+        if (name) {
+          // Normalizar PIN a 3 dígitos (ej: si Sheets quitó el cero inicial de 045 -> 45 -> 045)
+          const paddedPin = rawPin ? rawPin.padStart(3, '0').slice(0, 3) : '';
+          parsed.push({ name, pin: paddedPin, ideas });
+        }
+      });
+
+      return parsed;
+    }
+
+    function applyImportedRows(rows) {
+      hideError();
+      if (rows.length === 0) {
+        showError('No se encontraron filas válidas para importar.');
+        return;
+      }
+
+      let addedCount = 0;
+      let updatedCount = 0;
+
+      rows.forEach(row => {
+        const existing = participants.find(p => p.name.toLowerCase() === row.name.toLowerCase());
+        if (existing) {
+          if (row.pin) existing.pin = row.pin;
+          if (row.ideas) existing.ideas = row.ideas;
+          updatedCount++;
+        } else {
+          participants.push({
+            id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+            name: row.name,
+            pin: row.pin,
+            ideas: row.ideas,
+            exclusions: []
+          });
+          addedCount++;
+        }
+      });
+
+      resultsCard.classList.add('hidden');
+      renderParticipants();
+      importDrawer.classList.add('hidden');
+      pasteArea.value = '';
+
+      importInfoBox.textContent = `Importación lista: ${addedCount} agregados${updatedCount ? `, ${updatedCount} actualizados` : ''}.`;
+      importInfoBox.style.display = 'block';
+      setTimeout(() => { importInfoBox.style.display = 'none'; }, 4000);
+    }
+
+    // Gestión de UI de importación
+    toggleImportBtn.onclick = () => {
+      importDrawer.classList.toggle('hidden');
+    };
+
+    document.getElementById('close-import-btn').onclick = () => {
+      importDrawer.classList.add('hidden');
+    };
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.getAttribute('data-tab');
+        document.getElementById('tab-paste').classList.toggle('hidden', target !== 'paste');
+        document.getElementById('tab-url').classList.toggle('hidden', target !== 'url');
+      };
+    });
+
+    document.getElementById('process-paste-btn').onclick = () => {
+      const rows = parseTabularRows(pasteArea.value);
+      applyImportedRows(rows);
+    };
+
+    document.getElementById('fetch-sheet-btn').onclick = async () => {
+      const url = sheetUrlInput.value.trim();
+      if (!url) {
+        showError('Pegá el enlace CSV publicado de Google Sheets.');
+        return;
+      }
+
+      const fetchBtn = document.getElementById('fetch-sheet-btn');
+      fetchBtn.disabled = true;
+      fetchBtn.textContent = 'Cargando...';
+      hideError();
+
+      try {
+        // Convertir link de edición estándar a link de exportación CSV si el usuario pegó la URL normal
+        let csvUrl = url;
+        const match = url.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+        if (match && !url.includes('/pub?')) {
+          csvUrl = `https://docs.google.com/spreadsheets/d/${match[1]}/export?format=csv`;
+        }
+
+        const resp = await fetch(csvUrl);
+        if (!resp.ok) throw new Error('No se pudo leer la hoja');
+        const text = await resp.text();
+        const rows = parseTabularRows(text);
+        applyImportedRows(rows);
+      } catch (e) {
+        showError('No se pudo acceder al Google Sheet. Verificá que esté publicado en la web como CSV o usá la pestaña "Pegar celdas".');
+      } finally {
+        fetchBtn.disabled = false;
+        fetchBtn.textContent = 'Traer datos';
+      }
+    };
+
+    // Gestión manual de participantes
     function sanitizeDigits(str) {
       return str.replace(/\D/g, '');
     }
@@ -918,13 +1149,15 @@
           `;
         }
 
+        const missingPinStyle = (!p.pin || p.pin.length !== 3) ? 'border-color: var(--danger);' : '';
+
         item.innerHTML = `
           <div class="participant-header">
             <div class="participant-name-group">
               <span class="participant-name">${escapeHtml(p.name)}</span>
               <label class="pin-badge-input">
                 PIN:
-                <input type="tel" maxlength="3" value="${escapeHtml(p.pin)}" data-pin="${p.id}">
+                <input type="tel" maxlength="3" style="${missingPinStyle}" value="${escapeHtml(p.pin)}" data-pin="${p.id}">
               </label>
             </div>
             <button type="button" class="danger-text" data-remove="${p.id}">Eliminar</button>
@@ -945,6 +1178,7 @@
       participantsContainer.querySelectorAll('[data-pin]').forEach(inp => {
         inp.oninput = (e) => {
           e.target.value = sanitizeDigits(e.target.value).slice(0, 3);
+          e.target.style.borderColor = e.target.value.length === 3 ? '' : 'var(--danger)';
           updateParticipantPin(inp.getAttribute('data-pin'), e.target.value);
         };
       });
