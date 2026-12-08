@@ -3,18 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Amigo Invisible — Privado y Sin Registro</title>
+  <title>El A.I. de la I.A. — Navidad 2026</title>
   <style>
     :root {
-      --bg: #0f1115;
-      --surface: #181b21;
-      --surface-hover: #22262e;
-      --border: #2a2f3a;
-      --text: #e6e8ec;
-      --text-muted: #949ba8;
+      --bg: #0c0f0e;
+      --surface: #141917;
+      --surface-hover: #1c2421;
+      --border: #25302b;
+      --text: #eceeed;
+      --text-muted: #93a19b;
       --accent: #eab308;
       --accent-hover: #ca8a04;
-      --accent-text: #0f1115;
+      --accent-text: #0c0f0e;
+      --pine: #1e3a2f;
+      --pine-border: #2d5444;
+      --berry: #b91c1c;
       --danger: #ef4444;
       --success: #22c55e;
       --radius: 10px;
@@ -29,6 +32,9 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(30, 58, 47, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 85% 90%, rgba(185, 28, 28, 0.10) 0%, transparent 40%);
       color: var(--text);
       line-height: 1.5;
       padding: 20px;
@@ -43,21 +49,56 @@
     }
 
     header {
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 16px;
+      padding-bottom: 18px;
+      position: relative;
+    }
+
+    .season-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      background: rgba(234, 179, 8, 0.08);
+      border: 1px solid rgba(234, 179, 8, 0.25);
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+
+    .season-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--berry);
+      display: inline-block;
     }
 
     h1 {
-      font-size: 1.5rem;
-      font-weight: 600;
+      font-size: 1.65rem;
+      font-weight: 700;
       letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .subtitle {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      margin-top: 4px;
+    .rule-banner {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: #fca5a5;
+      background: rgba(185, 28, 28, 0.14);
+      border: 1px solid rgba(185, 28, 28, 0.35);
+      padding: 5px 12px;
+      border-radius: 6px;
     }
 
     .card {
@@ -66,6 +107,7 @@
       border-radius: var(--radius);
       padding: 20px;
       margin-bottom: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.22);
     }
 
     .card-title {
@@ -126,7 +168,8 @@
     }
 
     button:hover {
-      background: #2b303b;
+      background: #242f2a;
+      border-color: var(--pine-border);
     }
 
     button.primary {
@@ -159,7 +202,7 @@
     /* Panel de importación masiva (Google Sheets / CSV) */
     .import-drawer {
       background: var(--bg);
-      border: 1px dashed var(--border);
+      border: 1px dashed var(--pine-border);
       border-radius: 8px;
       padding: 14px;
       margin-bottom: 16px;
@@ -320,16 +363,24 @@
       gap: 12px;
     }
 
+    .link-stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
     .link-preview {
       font-family: monospace;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       word-break: break-all;
       background: var(--surface);
       padding: 8px 10px;
       border-radius: 6px;
       border: 1px solid var(--border);
-      max-height: 72px;
+      max-height: 68px;
       overflow-y: auto;
     }
 
@@ -361,6 +412,7 @@
     .name-btn:hover {
       border-color: var(--accent);
       background: var(--surface-hover);
+      transform: translateY(-1px);
     }
 
     .audit-trigger-row {
@@ -398,9 +450,9 @@
       font-weight: 700;
       color: var(--accent);
       margin: 16px 0;
-      padding: 16px;
-      background: var(--bg);
-      border: 1px dashed var(--border);
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(30, 58, 47, 0.35) 0%, var(--bg) 100%);
+      border: 1px dashed var(--pine-border);
       border-radius: 8px;
     }
 
@@ -424,6 +476,13 @@
     .ideas-content {
       font-size: 0.95rem;
       white-space: pre-wrap;
+    }
+
+    .reminder-note {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: #fca5a5;
+      opacity: 0.9;
     }
 
     /* Tabla de auditoría */
@@ -480,8 +539,15 @@
 <body>
   <div class="container">
     <header>
-      <h1>Amigo Invisible</h1>
-      <p class="subtitle">Enlace único cifrado con PIN personal. Sin servidores ni registro.</p>
+      <div class="season-tag">
+        <span class="season-dot"></span>
+        <span>Navidad 2026</span>
+      </div>
+      <h1>El A.I. de la I.A.</h1>
+      <div class="rule-banner">
+        <span>Regla oficial:</span>
+        <strong>No vale regalar medias ni calzones.</strong>
+      </div>
     </header>
 
     <!-- VISTA 1: ORGANIZADOR -->
@@ -503,7 +569,6 @@
             <button type="button" class="tab-btn" data-tab="url">Link de Google Sheet publicado</button>
           </div>
 
-          <!-- Opción A: Pegar directamente desde Sheets -->
           <div id="tab-paste" class="import-panel">
             <p class="help-text" style="margin-bottom: 8px;">
               En tu Google Sheet, seleccioná las columnas <strong>Nombre | PIN | Ideas (opcional)</strong>, copialas y pegalas acá abajo:
@@ -515,7 +580,6 @@
             </div>
           </div>
 
-          <!-- Opción B: Fetch desde Google Sheet publicado como CSV -->
           <div id="tab-url" class="import-panel hidden">
             <p class="help-text" style="margin-bottom: 8px;">
               En Google Sheets andá a <em>Archivo &gt; Compartir &gt; Publicar en la web</em>, elegí formato <strong>CSV</strong> y pegá el enlace acá (columnas: Nombre, PIN, Ideas):
@@ -548,9 +612,9 @@
 
       <div class="card">
         <div class="card-title">3. Generar Sorteo</div>
-        <p class="help-text">Cada resultado se cifra individualmente con AES-256 usando el PIN de cada persona. Vos no vas a ver quién le tocó a quién.</p>
+        <p class="help-text">Empaquetado binario compacto y cifrado AES-256 individual con el PIN de cada persona. Vos no vas a ver quién le tocó a quién.</p>
         <div id="error-box" class="error-msg"></div>
-        <button type="button" id="draw-btn" class="primary" style="width: 100%;">Sortear y generar enlace único</button>
+        <button type="button" id="draw-btn" class="primary" style="width: 100%;">Sortear y generar enlace compacto</button>
       </div>
 
       <div id="results-card" class="card hidden">
@@ -558,6 +622,10 @@
         <p class="help-text">Compartí este único enlace en el grupo de WhatsApp. Cada uno tocará su nombre e ingresará su PIN de 3 dígitos.</p>
         
         <div class="link-box">
+          <div class="link-stats">
+            <span>Formato binario compacto</span>
+            <span id="link-length-badge"></span>
+          </div>
           <div class="link-preview" id="single-link-preview"></div>
           <div class="copy-actions">
             <button type="button" id="copy-link-btn" class="primary">Copiar enlace</button>
@@ -575,7 +643,7 @@
           <span>¿Quién sos?</span>
           <span id="shared-count" style="font-size: 0.8rem; color: var(--text-muted);"></span>
         </div>
-        <p class="help-text">Tocá tu nombre e ingresá tu clave de 3 dígitos para descubrir a quién le regalás.</p>
+        <p class="help-text">Tocá tu nombre e ingresá tu clave de 3 dígitos para descubrir a quién le regalás esta Navidad.</p>
         
         <div id="names-grid" class="names-grid"></div>
 
@@ -616,6 +684,8 @@
             Esta persona no dejó ideas de regalo anotadas.
           </div>
 
+          <p class="reminder-note">Recordá: no vale regalar medias ni calzones.</p>
+
           <button type="button" id="back-from-reveal-btn" style="margin-top: 20px;">Cerrar y volver a la lista</button>
         </div>
       </div>
@@ -648,7 +718,8 @@
   <script>
     // Estado del organizador
     let participants = [];
-    let sharedPayload = null;
+    // En vista compartida: { salt: Uint8Array(8), users: [{ name, cipher: Uint8Array }], auditCipher: Uint8Array }
+    let sharedBinaryState = null;
     let selectedEntry = null;
 
     // Elementos DOM - Organizador
@@ -682,7 +753,9 @@
     // Utilidades Base64URL
     function bytesToBase64Url(bytes) {
       let bin = '';
-      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      for (let i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
       return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     }
 
@@ -690,20 +763,14 @@
       let base64 = str.replace(/-/g, '+').replace(/_/g, '/');
       while (base64.length % 4) base64 += '=';
       const bin = atob(base64);
-      return Uint8Array.from(bin, c => c.codePointAt(0));
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) {
+        out[i] = bin.charCodeAt(i);
+      }
+      return out;
     }
 
-    function encodeJsonUrl(obj) {
-      const bytes = new TextEncoder().encode(JSON.stringify(obj));
-      return bytesToBase64Url(bytes);
-    }
-
-    function decodeJsonUrl(str) {
-      const bytes = base64UrlToBytes(str);
-      return JSON.parse(new TextDecoder().decode(bytes));
-    }
-
-    // Criptografía AES-GCM con PBKDF2
+    // Criptografía compacta AES-GCM (salt compartido de 8 bytes + IV de 8 bytes + tag de 12 bytes)
     async function deriveKey(pin, saltBytes) {
       const enc = new TextEncoder();
       const keyMaterial = await crypto.subtle.importKey(
@@ -727,41 +794,118 @@
       );
     }
 
-    async function encryptWithPin(dataObj, pin) {
-      const salt = crypto.getRandomValues(new Uint8Array(12));
-      const iv = crypto.getRandomValues(new Uint8Array(12));
-      const key = await deriveKey(pin, salt);
-      const plaintext = new TextEncoder().encode(JSON.stringify(dataObj));
+    async function encryptCompact(plainStr, pin, sharedSalt) {
+      const iv = crypto.getRandomValues(new Uint8Array(8));
+      const key = await deriveKey(pin, sharedSalt);
+      const plaintext = new TextEncoder().encode(plainStr);
 
       const ciphertext = await crypto.subtle.encrypt(
-        { name: 'AES-GCM', iv: iv },
+        { name: 'AES-GCM', iv: iv, tagLength: 96 },
         key,
         plaintext
       );
 
-      const combined = new Uint8Array(salt.length + iv.length + ciphertext.byteLength);
-      combined.set(salt, 0);
-      combined.set(iv, salt.length);
-      combined.set(new Uint8Array(ciphertext), salt.length + iv.length);
-
-      return bytesToBase64Url(combined);
+      const cipherBytes = new Uint8Array(ciphertext);
+      const out = new Uint8Array(8 + cipherBytes.length);
+      out.set(iv, 0);
+      out.set(cipherBytes, 8);
+      return out;
     }
 
-    async function decryptWithPin(tokenStr, pin) {
-      const combined = base64UrlToBytes(tokenStr);
-      const salt = combined.slice(0, 12);
-      const iv = combined.slice(12, 24);
-      const ciphertext = combined.slice(24);
+    async function decryptCompact(packedBytes, pin, sharedSalt) {
+      const iv = packedBytes.slice(0, 8);
+      const ciphertext = packedBytes.slice(8);
+      const key = await deriveKey(pin, sharedSalt);
 
-      const key = await deriveKey(pin, salt);
       const decryptedBuffer = await crypto.subtle.decrypt(
-        { name: 'AES-GCM', iv: iv },
+        { name: 'AES-GCM', iv: iv, tagLength: 96 },
         key,
         ciphertext
       );
 
-      const jsonStr = new TextDecoder().decode(decryptedBuffer);
-      return JSON.parse(jsonStr);
+      return new TextDecoder().decode(decryptedBuffer);
+    }
+
+    // Empaquetado binario del payload completo:
+    // [0]: versión = 3 (1 byte)
+    // [1..8]: salt compartido (8 bytes)
+    // [9]: cantidad de participantes N (1 byte)
+    // Por cada participante:
+    //   [lenName: 1 byte][nameBytes][lenCipher: 2 bytes big-endian][cipherBytes]
+    // Auditoría:
+    //   [lenAudit: 2 bytes big-endian][auditCipherBytes]
+    function packBinaryPayload(salt, userEntries, auditCipherBytes) {
+      const enc = new TextEncoder();
+      const chunks = [];
+
+      const header = new Uint8Array(10);
+      header[0] = 3; // Versión 3 binaria
+      header.set(salt, 1);
+      header[9] = userEntries.length;
+      chunks.push(header);
+
+      for (const u of userEntries) {
+        const nameBytes = enc.encode(u.name);
+        const cipherBytes = u.cipher;
+        const meta = new Uint8Array(3);
+        meta[0] = nameBytes.length;
+        meta[1] = (cipherBytes.length >> 8) & 0xff;
+        meta[2] = cipherBytes.length & 0xff;
+        chunks.push(meta, nameBytes, cipherBytes);
+      }
+
+      const auditLen = auditCipherBytes ? auditCipherBytes.length : 0;
+      const auditMeta = new Uint8Array(2);
+      auditMeta[0] = (auditLen >> 8) & 0xff;
+      auditMeta[1] = auditLen & 0xff;
+      chunks.push(auditMeta);
+      if (auditLen > 0) chunks.push(auditCipherBytes);
+
+      const totalLength = chunks.reduce((acc, c) => acc + c.length, 0);
+      const result = new Uint8Array(totalLength);
+      let offset = 0;
+      for (const c of chunks) {
+        result.set(c, offset);
+        offset += c.length;
+      }
+      return bytesToBase64Url(result);
+    }
+
+    function unpackBinaryPayload(hashStr) {
+      const buf = base64UrlToBytes(hashStr);
+      if (buf.length < 12 || buf[0] !== 3) return null;
+
+      const dec = new TextDecoder();
+      const salt = buf.slice(1, 9);
+      const count = buf[9];
+      let offset = 10;
+      const users = [];
+
+      for (let i = 0; i < count; i++) {
+        if (offset + 3 > buf.length) return null;
+        const nameLen = buf[offset];
+        const cipherLen = (buf[offset + 1] << 8) | buf[offset + 2];
+        offset += 3;
+
+        if (offset + nameLen + cipherLen > buf.length) return null;
+        const name = dec.decode(buf.slice(offset, offset + nameLen));
+        offset += nameLen;
+        const cipher = buf.slice(offset, offset + cipherLen);
+        offset += cipherLen;
+
+        users.push({ name, cipher });
+      }
+
+      let auditCipher = null;
+      if (offset + 2 <= buf.length) {
+        const auditLen = (buf[offset] << 8) | buf[offset + 1];
+        offset += 2;
+        if (auditLen > 0 && offset + auditLen <= buf.length) {
+          auditCipher = buf.slice(offset, offset + auditLen);
+        }
+      }
+
+      return { salt, users, auditCipher };
     }
 
     // Inicialización
@@ -769,9 +913,9 @@
       const hash = window.location.hash.slice(1);
       if (hash) {
         try {
-          const data = decodeJsonUrl(hash);
-          if (data && Array.isArray(data.u)) {
-            sharedPayload = data;
+          const parsed = unpackBinaryPayload(hash);
+          if (parsed && parsed.users.length > 0) {
+            sharedBinaryState = parsed;
             showSharedView();
             return;
           }
@@ -795,19 +939,19 @@
 
       const grid = document.getElementById('names-grid');
       grid.innerHTML = '';
-      document.getElementById('shared-count').textContent = `${sharedPayload.u.length} participantes`;
+      document.getElementById('shared-count').textContent = `${sharedBinaryState.users.length} participantes`;
 
-      sharedPayload.u.forEach(entry => {
+      sharedBinaryState.users.forEach(entry => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'name-btn';
-        btn.textContent = entry.n;
+        btn.textContent = entry.name;
         btn.onclick = () => openPinPrompt({ mode: 'user', item: entry });
         grid.appendChild(btn);
       });
 
       const auditSection = document.getElementById('audit-entry-section');
-      if (sharedPayload.a) {
+      if (sharedBinaryState.auditCipher) {
         auditSection.classList.remove('hidden');
         document.getElementById('open-audit-pin-btn').onclick = () => openPinPrompt({ mode: 'audit' });
       } else {
@@ -832,7 +976,7 @@
       verifyPinInput.value = '';
 
       if (selection.mode === 'user') {
-        document.getElementById('pin-prompt-label').innerHTML = `Hola <strong>${escapeHtml(selection.item.n)}</strong>`;
+        document.getElementById('pin-prompt-label').innerHTML = `Hola <strong>${escapeHtml(selection.item.name)}</strong>`;
         document.getElementById('pin-prompt-sub').textContent = 'Ingresá tu PIN de 3 dígitos para ver tu amigo invisible.';
         verifyPinInput.maxLength = 3;
         verifyPinInput.placeholder = '•••';
@@ -853,19 +997,24 @@
 
       try {
         if (selectedEntry.mode === 'user') {
-          const decrypted = await decryptWithPin(selectedEntry.item.c, pin);
+          const plain = await decryptCompact(selectedEntry.item.cipher, pin, sharedBinaryState.salt);
+          // Formato compacto: "NombreReceptor\nIdeas"
+          const sepIdx = plain.indexOf('\n');
+          const receiverName = sepIdx === -1 ? plain : plain.slice(0, sepIdx);
+          const ideas = sepIdx === -1 ? '' : plain.slice(sepIdx + 1);
+
           stepEnterPin.classList.add('hidden');
           stepRevealIndividual.classList.remove('hidden');
 
-          document.getElementById('rec-giver').textContent = selectedEntry.item.n;
-          document.getElementById('rec-receiver').textContent = decrypted.r;
+          document.getElementById('rec-giver').textContent = selectedEntry.item.name;
+          document.getElementById('rec-receiver').textContent = receiverName;
 
           const ideasWrapper = document.getElementById('rec-ideas-wrapper');
           const noIdeas = document.getElementById('rec-no-ideas');
           const ideasContent = document.getElementById('rec-ideas');
 
-          if (decrypted.i && decrypted.i.trim() !== '') {
-            ideasContent.textContent = decrypted.i;
+          if (ideas && ideas.trim() !== '') {
+            ideasContent.textContent = ideas;
             ideasWrapper.classList.remove('hidden');
             noIdeas.classList.add('hidden');
           } else {
@@ -873,11 +1022,16 @@
             noIdeas.classList.remove('hidden');
           }
         } else if (selectedEntry.mode === 'audit') {
-          const decryptedAudit = await decryptWithPin(sharedPayload.a, pin);
+          const plainAudit = await decryptCompact(sharedBinaryState.auditCipher, pin, sharedBinaryState.salt);
+          // Formato compacto: líneas "Giver\tReceiver\tExclusiones"
+          const pairs = plainAudit.split('\n').filter(Boolean).map(line => {
+            const [g, r, ex] = line.split('\t');
+            return { g, r, ex };
+          });
+
           stepEnterPin.classList.add('hidden');
           stepRevealAudit.classList.remove('hidden');
 
-          const pairs = decryptedAudit.pairs;
           const givers = new Set(pairs.map(p => p.g));
           const receivers = new Set(pairs.map(p => p.r));
           const selfGift = pairs.some(p => p.g === p.r);
@@ -895,7 +1049,7 @@
             <tr>
               <td><strong>${escapeHtml(p.g)}</strong></td>
               <td style="color: var(--accent); font-weight: 600;">${escapeHtml(p.r)}</td>
-              <td style="color: var(--text-muted); font-size: 0.82rem;">${p.ex && p.ex.length ? escapeHtml(p.ex.join(', ')) : 'Ninguna'}</td>
+              <td style="color: var(--text-muted); font-size: 0.82rem;">${p.ex ? escapeHtml(p.ex) : 'Ninguna'}</td>
             </tr>
           `).join('');
         }
@@ -907,17 +1061,15 @@
       }
     }
 
-    // Parseo de datos desde Google Sheets (TSV pegado o CSV descargado)
+    // Parseo de datos desde Google Sheets
     function parseTabularRows(rawText) {
       const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       if (lines.length === 0) return [];
 
-      // Detectar delimitador: tabulación (pegar desde Sheets) o coma/punto y coma (CSV)
       const delimiter = lines[0].includes('\t') ? '\t' : (lines[0].includes(';') ? ';' : ',');
 
       const parsed = [];
       lines.forEach((line, idx) => {
-        // Split CSV respetando comillas básicas
         let cols = [];
         if (delimiter === '\t') {
           cols = line.split('\t');
@@ -930,13 +1082,11 @@
         const rawPin = sanitizeDigits(cols[1] || '');
         const ideas = (cols[2] || '').trim();
 
-        // Ignorar fila de encabezados si la primera fila dice "Nombre" o "Participante" y no tiene PIN numérico
         if (idx === 0 && !rawPin && /^(nombre|participante|familiar|name)/i.test(name)) {
           return;
         }
 
         if (name) {
-          // Normalizar PIN a 3 dígitos (ej: si Sheets quitó el cero inicial de 045 -> 45 -> 045)
           const paddedPin = rawPin ? rawPin.padStart(3, '0').slice(0, 3) : '';
           parsed.push({ name, pin: paddedPin, ideas });
         }
@@ -983,7 +1133,7 @@
       setTimeout(() => { importInfoBox.style.display = 'none'; }, 4000);
     }
 
-    // Gestión de UI de importación
+    // UI de importación
     toggleImportBtn.onclick = () => {
       importDrawer.classList.toggle('hidden');
     };
@@ -1020,7 +1170,6 @@
       hideError();
 
       try {
-        // Convertir link de edición estándar a link de exportación CSV si el usuario pegó la URL normal
         let csvUrl = url;
         const match = url.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
         if (match && !url.includes('/pub?')) {
@@ -1267,63 +1416,57 @@
       }
 
       drawBtn.disabled = true;
-      drawBtn.textContent = 'Cifrando resultados...';
+      drawBtn.textContent = 'Cifrando y compactando...';
 
       try {
-        const encryptedUsers = [];
-        const auditPairs = [];
+        const sharedSalt = crypto.getRandomValues(new Uint8Array(8));
+        const userEntries = [];
+        const auditLines = [];
 
         for (const giver of participants) {
           const receiverId = assignment.get(giver.id);
           const receiver = participants.find(p => p.id === receiverId);
 
-          const secretData = {
-            r: receiver.name,
-            i: receiver.ideas || ''
-          };
+          // Texto plano compacto: "Receptor\nIdeas"
+          const plainSecret = receiver.ideas && receiver.ideas.trim() !== ''
+            ? `${receiver.name}\n${receiver.ideas.trim()}`
+            : receiver.name;
 
-          const cipherToken = await encryptWithPin(secretData, giver.pin);
-          encryptedUsers.push({
-            n: giver.name,
-            c: cipherToken
+          const cipherBytes = await encryptCompact(plainSecret, giver.pin, sharedSalt);
+          userEntries.push({
+            name: giver.name,
+            cipher: cipherBytes
           });
 
           const excludedNames = giver.exclusions
             .map(exId => participants.find(p => p.id === exId)?.name)
-            .filter(Boolean);
+            .filter(Boolean)
+            .join(', ');
 
-          auditPairs.push({
-            g: giver.name,
-            r: receiver.name,
-            ex: excludedNames
-          });
+          auditLines.push(`${giver.name}\t${receiver.name}\t${excludedNames}`);
         }
 
-        const encryptedAudit = await encryptWithPin({ pairs: auditPairs }, auditPin);
-
-        const fullPayload = {
-          v: 2,
-          u: encryptedUsers,
-          a: encryptedAudit
-        };
+        const auditCipherBytes = await encryptCompact(auditLines.join('\n'), auditPin, sharedSalt);
+        const compactToken = packBinaryPayload(sharedSalt, userEntries, auditCipherBytes);
 
         const baseUrl = window.location.href.split('#')[0];
-        const finalUrl = `${baseUrl}#${encodeJsonUrl(fullPayload)}`;
+        const finalUrl = `${baseUrl}#${compactToken}`;
 
         document.getElementById('single-link-preview').textContent = finalUrl;
+        document.getElementById('link-length-badge').textContent = `${finalUrl.length} caracteres`;
 
         const copyLinkBtn = document.getElementById('copy-link-btn');
         copyLinkBtn.onclick = () => copyToClipboard(finalUrl, copyLinkBtn, '¡Enlace copiado!');
 
         const copyMsgBtn = document.getElementById('copy-msg-btn');
-        const whatsappText = `¡Ya está listo el sorteo del Amigo Invisible! Entrá a este enlace, tocá tu nombre e ingresá tu clave de 3 dígitos para ver a quién te tocó regalarle:\n${finalUrl}`;
+        const whatsappText = `🎄 *El A.I. de la I.A. — Navidad 2026*\n_(Regla: No vale regalar medias ni calzones)_\n\nEntrá al enlace, tocá tu nombre e ingresá tu PIN de 3 dígitos para ver a quién te tocó regalarle:\n${finalUrl}`;
         copyMsgBtn.onclick = () => copyToClipboard(whatsappText, copyMsgBtn, '¡Mensaje copiado!');
 
         resultsCard.classList.remove('hidden');
         resultsCard.scrollIntoView({ behavior: 'smooth' });
       } finally {
         drawBtn.disabled = false;
-        drawBtn.textContent = 'Sortear y generar enlace único';
+        drawBtn.textContent = 'Sortear y generar enlace compacto';
       }
     }
 
