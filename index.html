@@ -46,7 +46,6 @@
       overflow-x: hidden;
     }
 
-    /* Partículas sutiles de nieve/destellos en el fondo */
     .snow-bg {
       position: fixed;
       inset: 0;
@@ -148,6 +147,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .help-text {
@@ -363,6 +364,41 @@
       text-decoration: line-through;
     }
 
+    /* Sección de revisión/edición de poemas para el organizador */
+    .poems-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .poem-editor-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .poem-editor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .poem-editor-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--accent);
+    }
+
+    .poem-editor-item textarea {
+      min-height: 82px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      resize: vertical;
+    }
+
     .error-msg {
       background: rgba(239, 68, 68, 0.12);
       border: 1px solid rgba(239, 68, 68, 0.4);
@@ -475,21 +511,43 @@
 
     .reveal-box {
       text-align: center;
-      padding: 16px 8px;
+      padding: 12px 6px;
     }
 
-    .reveal-target {
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--accent);
+    /* Caja de revelación con poema + nombre destacado */
+    .reveal-poem-card {
       margin: 16px 0;
-      padding: 20px 16px;
+      padding: 24px 18px;
       background:
-        radial-gradient(circle at 50% 0%, rgba(234, 179, 8, 0.12) 0%, transparent 70%),
-        linear-gradient(180deg, rgba(30, 63, 50, 0.38) 0%, var(--bg) 100%);
+        radial-gradient(circle at 50% 100%, rgba(234, 179, 8, 0.14) 0%, transparent 72%),
+        linear-gradient(180deg, rgba(30, 63, 50, 0.42) 0%, var(--bg) 100%);
       border: 1px solid rgba(234, 179, 8, 0.35);
+      border-radius: 12px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .poem-verses {
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: #d5ddd9;
+      font-style: italic;
+      white-space: pre-line;
+      margin-bottom: 14px;
+    }
+
+    .reveal-target-highlight {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 10px 26px;
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--accent);
+      background: rgba(234, 179, 8, 0.1);
+      border: 1px solid rgba(234, 179, 8, 0.45);
       border-radius: 10px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      text-shadow: 0 2px 14px rgba(234, 179, 8, 0.3);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
     }
 
     .ideas-box {
@@ -576,7 +634,6 @@
       </div>
       <div class="header-title-row">
         <h1>El A.I. de la I.A.</h1>
-        <!-- Ornamento minimalista de estrella/destello navideño -->
         <svg class="header-ornament" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"/>
           <circle cx="19" cy="5" r="1" fill="currentColor" stroke="none"/>
@@ -591,7 +648,7 @@
       <div class="card">
         <div class="card-title">
           <span>1. Participantes y PIN personal</span>
-          <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
             <span id="count-badge" style="font-size: 0.8rem; color: var(--text-muted);">0 personas</span>
             <button type="button" id="toggle-import-btn" class="secondary-sm">Importar desde Sheet</button>
           </div>
@@ -609,7 +666,7 @@
             <p class="help-text" style="margin-bottom: 8px;">
               En tu Google Sheet, seleccioná las columnas <strong>Nombre | PIN | Ideas (opcional)</strong>, copialas y pegalas acá abajo:
             </p>
-            <textarea id="paste-area" placeholder="Gonzalo&#9;482&#9;Libros de historia&#10;Mamá&#9;915&#9;Plantas o macetas&#10;Papá&#9;103"></textarea>
+            <textarea id="paste-area" placeholder="Javier&#9;482&#9;Libros de historia&#10;Helga&#9;915&#9;Plantas o macetas&#10;Silvia&#9;103"></textarea>
             <div style="display: flex; gap: 8px; justify-content: flex-end;">
               <button type="button" id="close-import-btn" class="secondary-sm">Cancelar</button>
               <button type="button" id="process-paste-btn" class="primary secondary-sm">Cargar participantes</button>
@@ -630,7 +687,7 @@
         <div id="import-info-box" class="info-msg"></div>
         
         <div class="input-row">
-          <input type="text" id="new-name" placeholder="Nombre (ej: Gonzalo)" autocomplete="off">
+          <input type="text" id="new-name" placeholder="Nombre (ej: Javier)" autocomplete="off">
           <input type="tel" id="new-pin" class="pin-input" maxlength="3" placeholder="PIN (3)" autocomplete="off">
           <button type="button" id="add-btn">Agregar</button>
         </div>
@@ -638,23 +695,36 @@
         <div id="participants-container" class="participant-list"></div>
       </div>
 
+      <!-- SECCIÓN APARTE PARA EL ORGANIZADOR: VER Y EDITAR TODOS LOS POEMAS -->
       <div class="card">
-        <div class="card-title">2. Clave de Revisión (Auditor externo)</div>
-        <p class="help-text">Elegí un PIN (3 a 6 dígitos) para el revisor externo. Al ingresarlo en el mismo enlace del grupo, podrá ver todas las asignaciones juntas.</p>
+        <div class="card-title">
+          <span>2. Poesías de revelación</span>
+          <button type="button" id="toggle-poems-btn" class="secondary-sm">Ver / editar todos (13)</button>
+        </div>
+        <p class="help-text" style="margin-bottom: 0;">Cada participante tiene una estrofa con rima cruzada (ABAB) asociada a su nombre. Podés desplegar esta sección para leerlas todas juntas o editar algún verso antes de sortear.</p>
+
+        <div id="poems-drawer" class="hidden" style="margin-top: 16px;">
+          <div id="poems-list-container" class="poems-list"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">3. Clave de Revisión (Auditor externo)</div>
+        <p class="help-text">Elegí un PIN (3 a 6 dígitos) para el revisor externo. Al ingresarlo en el mismo enlace del grupo, verá únicamente la tabla limpia de asignaciones (sin los poemas).</p>
         <div class="input-row" style="margin-bottom: 0;">
           <input type="tel" id="audit-pin-input" class="pin-input" maxlength="6" placeholder="PIN Auditor" style="max-width: 150px;" autocomplete="off">
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title">3. Generar Sorteo</div>
+        <div class="card-title">4. Generar Sorteo</div>
         <p class="help-text">Empaquetado binario compacto y cifrado AES-256 individual con el PIN de cada persona. Vos no vas a ver quién le tocó a quién.</p>
         <div id="error-box" class="error-msg"></div>
         <button type="button" id="draw-btn" class="primary" style="width: 100%;">Sortear y generar enlace compacto</button>
       </div>
 
       <div id="results-card" class="card hidden">
-        <div class="card-title">4. Enlace único para el grupo</div>
+        <div class="card-title">5. Enlace único para el grupo</div>
         <p class="help-text">Compartí este único enlace en el grupo de WhatsApp. Cada uno tocará su nombre e ingresará su PIN de 3 dígitos.</p>
         
         <div class="link-box">
@@ -705,11 +775,15 @@
         </div>
       </div>
 
-      <!-- Paso C: Resultado individual descifrado -->
+      <!-- Paso C: Resultado individual descifrado con poesía + nombre resaltado -->
       <div id="step-reveal-individual" class="card hidden">
         <div class="reveal-box">
-          <p style="font-size: 0.95rem; color: var(--text-muted);">Hola <strong id="rec-giver" style="color: var(--text);"></strong>, esta Navidad tu amigo invisible es:</p>
-          <div class="reveal-target" id="rec-receiver"></div>
+          <p style="font-size: 0.95rem; color: var(--text-muted);">Hola <strong id="rec-giver" style="color: var(--text);"></strong>, esta Navidad...</p>
+          
+          <div class="reveal-poem-card">
+            <div class="poem-verses" id="rec-poem"></div>
+            <div class="reveal-target-highlight" id="rec-receiver"></div>
+          </div>
 
           <div id="rec-ideas-wrapper" class="ideas-box hidden">
             <div class="ideas-label">Ideas de regalo sugeridas</div>
@@ -724,7 +798,7 @@
         </div>
       </div>
 
-      <!-- Paso D: Resultado de auditoría descifrado -->
+      <!-- Paso D: Resultado de auditoría descifrado (sin poemas) -->
       <div id="step-reveal-audit" class="card hidden">
         <div class="card-title">
           <span>Revisión completa del sorteo</span>
@@ -750,8 +824,85 @@
   </div>
 
   <script>
+    // Diccionario predefinido de poesías con rima cruzada ABAB (1 con 3, 2 con el nombre en 4)
+    const PREDEFINED_POEMS = {
+      "javier": {
+        displayName: "Javier",
+        text: "Ya se acerca la esperada Nochebuena,\nlos cálculos secretos empiezan a correr.\nNo busques más pistas ni sigas en pena:\ntu amigo invisible este año es"
+      },
+      "helga": {
+        displayName: "Helga",
+        text: "Entre luces, brindis y un clima encendido,\nel sorteo oculto su mensaje alberga.\nPrepará un regalo con mucho sentido:\nesta Navidad le regalás a"
+      },
+      "silvia": {
+        displayName: "Silvia",
+        text: "Entre copas en alto y un muy buen rato,\nla charla navideña el alma nos alivia.\nEl código secreto ya cerró su trato:\ntu amigo invisible este año es"
+      },
+      "rolo": {
+        displayName: "Rolo",
+        text: "Sin papelitos sueltos ni ningún invento,\nla suerte del grupo ya eligió su polo.\nPrepará tu sorpresa con moño y talento:\nesta Navidad le regalás a"
+      },
+      "maria": {
+        displayName: "María",
+        text: "Ya brilla el arbolito y el brindis espera,\nla noche de fiestas contagia alegría.\nNo le des más vueltas ni busques afuera:\ntu amigo invisible este año es"
+      },
+      "matias": {
+        displayName: "Matías",
+        text: "Ya falta muy poco y llega el momento,\nen el calendario se cuentan los días.\nPrepará un regalo con todo tu intento:\nesta Navidad le regalás a"
+      },
+      "paula": {
+        displayName: "Paula",
+        text: "Ya soltamos la suerte por este camino,\nel sorteo abierto salió de su jaula.\nNo busques más pistas sobre tu destino:\ntu amigo invisible este año es"
+      },
+      "gonzalo": {
+        displayName: "Gonzalo",
+        text: "Diciembre nos junta con toda la gente,\ny empieza a pensarse en algún buen regalo.\nEl código oculto fue muy contundente:\neste año te toca regalarle a"
+      },
+      "rocio": {
+        displayName: "Rocío",
+        text: "Entre pan dulce, risas y llena la mesa,\nla suerte del grupo aceptó el desafío.\nPrepará tu paquete con linda sorpresa:\ntu amigo invisible este año es"
+      },
+      "ana": {
+        displayName: "Ana",
+        text: "El algoritmo oculto por fin fue descubierto,\ncerrando el misterio de esta semana.\nPrepará un regalo con muy buen acierto:\nesta Navidad le regalás a"
+      },
+      "lucas": {
+        displayName: "Lucas",
+        text: "Sin bolsas ni papeles ni ningún libreto,\nel sorteo evita las viejas pelucas.\nLlegó el momento de abrir el secreto:\ntu amigo invisible este año es"
+      },
+      "ines": {
+        displayName: "Inés",
+        text: "Entre luces doradas y cálido ambiente,\nel año se va llegando a fin de mes.\nPensá con cariño en un lindo presente:\nesta Navidad le regalás a"
+      },
+      "carolina": {
+        displayName: "Carolina",
+        text: "Ya se acerca diciembre y empieza el regalo,\nla suerte en silencio el rumbo determina.\nNo hace falta que busques ningún intervalo:\nesta Navidad le regalás a"
+      }
+    };
+
+    function normalizeKey(str) {
+      return str.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function getDefaultPoemForName(name) {
+      const key = normalizeKey(name);
+      if (PREDEFINED_POEMS[key]) {
+        return PREDEFINED_POEMS[key].text;
+      }
+      // Respaldo genérico con rima ABAB si se agrega un nombre fuera de la lista de 13
+      return "Entre luces, brindis y clima festivo,\nel sorteo secreto ya cumplió su plan.\nEncontrá un paquete lindo y creativo:\nesta Navidad le regalás a";
+    }
+
     // Estado del organizador
     let participants = [];
+    let customPoems = {};
+    Object.keys(PREDEFINED_POEMS).forEach(k => {
+      customPoems[k] = {
+        displayName: PREDEFINED_POEMS[k].displayName,
+        text: PREDEFINED_POEMS[k].text
+      };
+    });
+
     let sharedBinaryState = null;
     let selectedEntry = null;
 
@@ -768,6 +919,11 @@
     const errorBox = document.getElementById('error-box');
     const importInfoBox = document.getElementById('import-info-box');
     const resultsCard = document.getElementById('results-card');
+
+    // Elementos DOM - Poemas
+    const togglePoemsBtn = document.getElementById('toggle-poems-btn');
+    const poemsDrawer = document.getElementById('poems-drawer');
+    const poemsListContainer = document.getElementById('poems-list-container');
 
     // Elementos DOM - Importación
     const importDrawer = document.getElementById('import-drawer');
@@ -934,6 +1090,54 @@
       return { salt, users, auditCipher };
     }
 
+    // Renderizado de sección de poemas en el organizador
+    function ensurePoemEntry(name) {
+      const key = normalizeKey(name);
+      if (!customPoems[key]) {
+        customPoems[key] = {
+          displayName: name.trim(),
+          text: getDefaultPoemForName(name)
+        };
+      }
+    }
+
+    function renderPoemsList() {
+      const keys = Object.keys(customPoems);
+      togglePoemsBtn.textContent = poemsDrawer.classList.contains('hidden')
+        ? `Ver / editar todos (${keys.length})`
+        : 'Ocultar poesías';
+
+      poemsListContainer.innerHTML = '';
+      keys.forEach(key => {
+        const item = customPoems[key];
+        const box = document.createElement('div');
+        box.className = 'poem-editor-item';
+        box.innerHTML = `
+          <div class="poem-editor-header">
+            <span class="poem-editor-name">Para: ${escapeHtml(item.displayName)}</span>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">Cierra con: <strong>${escapeHtml(item.displayName)}</strong></span>
+          </div>
+          <textarea data-poem-key="${escapeHtml(key)}">${escapeHtml(item.text)}</textarea>
+        `;
+        poemsListContainer.appendChild(box);
+      });
+
+      poemsListContainer.querySelectorAll('textarea').forEach(ta => {
+        ta.oninput = (e) => {
+          const k = ta.getAttribute('data-poem-key');
+          if (customPoems[k]) {
+            customPoems[k].text = e.target.value;
+            resultsCard.classList.add('hidden');
+          }
+        };
+      });
+    }
+
+    togglePoemsBtn.onclick = () => {
+      poemsDrawer.classList.toggle('hidden');
+      renderPoemsList();
+    };
+
     // Inicialización
     function init() {
       const hash = window.location.hash.slice(1);
@@ -956,6 +1160,7 @@
       sharedView.classList.add('hidden');
       organizerView.classList.remove('hidden');
       renderParticipants();
+      renderPoemsList();
     }
 
     function showSharedView() {
@@ -1024,14 +1229,17 @@
       try {
         if (selectedEntry.mode === 'user') {
           const plain = await decryptCompact(selectedEntry.item.cipher, pin, sharedBinaryState.salt);
-          const sepIdx = plain.indexOf('\n');
-          const receiverName = sepIdx === -1 ? plain : plain.slice(0, sepIdx);
-          const ideas = sepIdx === -1 ? '' : plain.slice(sepIdx + 1);
+          // Formato cifrado: "NombreReceptor\tIdeas\tPoema"
+          const parts = plain.split('\t');
+          const receiverName = parts[0] || '';
+          const ideas = parts[1] || '';
+          const poemText = parts[2] || getDefaultPoemForName(receiverName);
 
           stepEnterPin.classList.add('hidden');
           stepRevealIndividual.classList.remove('hidden');
 
           document.getElementById('rec-giver').textContent = selectedEntry.item.name;
+          document.getElementById('rec-poem').textContent = poemText;
           document.getElementById('rec-receiver').textContent = receiverName;
 
           const ideasWrapper = document.getElementById('rec-ideas-wrapper');
@@ -1130,6 +1338,7 @@
       let updatedCount = 0;
 
       rows.forEach(row => {
+        ensurePoemEntry(row.name);
         const existing = participants.find(p => p.name.toLowerCase() === row.name.toLowerCase());
         if (existing) {
           if (row.pin) existing.pin = row.pin;
@@ -1149,6 +1358,7 @@
 
       resultsCard.classList.add('hidden');
       renderParticipants();
+      renderPoemsList();
       importDrawer.classList.add('hidden');
       pasteArea.value = '';
 
@@ -1249,6 +1459,7 @@
       }
 
       hideError();
+      ensurePoemEntry(name);
       participants.push({
         id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
         name: name,
@@ -1261,6 +1472,7 @@
       newPinInput.value = '';
       resultsCard.classList.add('hidden');
       renderParticipants();
+      renderPoemsList();
       newNameInput.focus();
     }
 
@@ -1451,9 +1663,17 @@
           const receiverId = assignment.get(giver.id);
           const receiver = participants.find(p => p.id === receiverId);
 
-          const plainSecret = receiver.ideas && receiver.ideas.trim() !== ''
-            ? `${receiver.name}\n${receiver.ideas.trim()}`
-            : receiver.name;
+          const rKey = normalizeKey(receiver.name);
+          const poemForReceiver = customPoems[rKey]
+            ? customPoems[rKey].text.trim()
+            : getDefaultPoemForName(receiver.name);
+
+          // Limpiar tabulaciones internas si hubiera en ideas o poema
+          const cleanIdeas = (receiver.ideas || '').trim().replace(/\t/g, ' ');
+          const cleanPoem = poemForReceiver.replace(/\t/g, ' ');
+
+          // Payload individual cifrado: "NombreReceptor\tIdeas\tPoema"
+          const plainSecret = `${receiver.name}\t${cleanIdeas}\t${cleanPoem}`;
 
           const cipherBytes = await encryptCompact(plainSecret, giver.pin, sharedSalt);
           userEntries.push({
@@ -1466,6 +1686,7 @@
             .filter(Boolean)
             .join(', ');
 
+          // Auditoría limpia sin poemas
           auditLines.push(`${giver.name}\t${receiver.name}\t${excludedNames}`);
         }
 
